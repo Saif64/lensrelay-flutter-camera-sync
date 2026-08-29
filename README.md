@@ -160,12 +160,3 @@ Each successful asset is persisted immediately. If image 2 of 5 fails, the next 
 ## Platform note
 
 Android uses WorkManager/JobScheduler. iOS configuration includes camera permission, processing background mode, and the permitted BGTaskScheduler identifier, but iOS decides when background work runs. An iOS binary build was attempted on the handoff machine; local Xcode reported that its iOS 26.5 platform component was unavailable, so no iOS binary is claimed.
-
-## Further reading
-
-- [Architecture](docs/ARCHITECTURE.md)
-- [Assessment checklist](docs/ASSESSMENT_CHECKLIST.md)
-- [Interview and learning guide](docs/INTERVIEW_GUIDE.md)
-- [Flutter camera package](https://pub.dev/packages/camera)
-- [Flutter Workmanager package](https://pub.dev/packages/workmanager)
-- [Android persistent work](https://developer.android.com/develop/background-work/background-tasks/persistent)
