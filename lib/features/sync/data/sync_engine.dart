@@ -2,8 +2,10 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:lensrelay_camera_sync/features/sync/data/batch_store.dart';
-import 'package:lensrelay_camera_sync/features/sync/data/mock_upload_gateway.dart';
-import 'package:lensrelay_camera_sync/features/sync/domain/upload_batch.dart';
+import 'package:lensrelay_camera_sync/features/sync/domain/permanent_upload_exception.dart';
+import 'package:lensrelay_camera_sync/features/sync/domain/retryable_upload_exception.dart';
+import 'package:lensrelay_camera_sync/features/sync/domain/upload_gateway.dart';
+import 'package:lensrelay_camera_sync/features/sync/domain/upload_status.dart';
 
 class SyncEngine {
   const SyncEngine(this.store, this.gateway);

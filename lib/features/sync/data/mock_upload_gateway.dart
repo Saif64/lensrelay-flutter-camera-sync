@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:io';
 
-abstract interface class UploadGateway {
-  Future<void> upload(File file, {required int attempt});
-}
+import 'package:lensrelay_camera_sync/features/sync/domain/permanent_upload_exception.dart';
+import 'package:lensrelay_camera_sync/features/sync/domain/retryable_upload_exception.dart';
+import 'package:lensrelay_camera_sync/features/sync/domain/upload_gateway.dart';
 
 class MockUploadGateway implements UploadGateway {
   const MockUploadGateway({this.latency = const Duration(milliseconds: 180)});
@@ -25,18 +25,4 @@ class MockUploadGateway implements UploadGateway {
     // Production seam: replace this mock with a multipart HTTP upload.
     // The durable queue and worker contract do not need to change.
   }
-}
-
-class RetryableUploadException implements Exception {
-  const RetryableUploadException(this.message);
-  final String message;
-  @override
-  String toString() => message;
-}
-
-class PermanentUploadException implements Exception {
-  const PermanentUploadException(this.message);
-  final String message;
-  @override
-  String toString() => message;
 }
